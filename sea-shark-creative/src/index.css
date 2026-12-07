@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-abyss: #040b1a;
+    --color-deep: #08142b;
+    --color-ocean: #0b2d70;
+    --color-cobalt: #14449e;
+    --color-sand: #f5e8d6;
+    --color-charcoal: #172033;
+  }
+
+  html {
+    background-color: var(--color-abyss);
+    color: var(--color-sand);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-abyss font-sans text-sand antialiased overflow-x-clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-[-0.025em];
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-sand;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle underwater grain overlay */
+.ocean-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Mask utility for rendering the exact PNG logo silhouette in warm sand on dark surfaces */
+.logo-sand-mask {
+  background-color: #f5e8d6;
+  -webkit-mask-image: url('/logo.png');
+  mask-image: url('/logo.png');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Editorial hairlines */
+.hairline-sand {
+  border-color: rgba(245, 232, 214, 0.14);
+}
+
+.hairline-ocean {
+  border-color: rgba(11, 45, 112, 0.16);
+}
+
+/* Hide scrollbars cleanly in horizontal touch scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom cursor active state hides native cursor only when JS enables it on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
